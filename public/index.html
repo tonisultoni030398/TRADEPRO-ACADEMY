@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#07182b" />
+    <title>TRADER KAMPUNG — Trading Academy</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="calculator.css" />
+    <script defer src="trading-calculator.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home"
+        ><span class="brand-mark">↗</span
+        ><span>TRADER KAMPUNG<small>Forex Academy</small></span></a
+      ><button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+        ☰
+      </button>
+      <nav id="mainNav">
+        <a href="#home">Beranda</a><a href="#market">Market</a
+        ><a href="#calendar">Kalender Forex</a><a href="#academy">Academy</a
+        ><a href="#calculator">Kalkulator</a><a href="#feed">Analisa Trading</a
+        ><a href="#contact">Kontak</a
+        ><button class="theme-btn" id="themeToggle">☼ / ☾</button
+        ><button class="btn small" id="loginOpen">Login Admin</button>
+      </nav>
+    </header>
+    <div class="ticker-wrap">
+      <div class="ticker-label"><span class="pulse"></span> LIVE MARKET</div>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="tickerTrack">
+          <span>Memuat data pasar…</span>
+        </div>
+      </div>
+      <button id="tickerPause" class="ticker-pause" title="Jeda ticker">
+        Ⅱ
+      </button>
+    </div>
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">TRADING ACADEMY & MARKET INTELLIGENCE</span>
+          <h1>
+            Belajar Trading.<br /><em>Pahami Market.</em><br />Raih Skill
+            Konsisten.
+          </h1>
+          <p>
+            Platform edukasi trading, materi PDF online, analisa pasar, dan
+            komunitas trader dalam satu tempat.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#academy">Mulai Belajar Gratis →</a
+            ><a class="btn ghost" href="#feed">Lihat Analisa →</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="chart-window">
+            <div class="chart-head">
+              <span>MARKET OVERVIEW</span
+              ><span class="live-tag">● DEMO VISUAL</span>
+            </div>
+            <div class="chart-bars" aria-label="Ilustrasi grafik candlestick">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+              ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+              ><i></i><i></i>
+            </div>
+            <div class="chart-line"></div>
+          </div>
+          <div class="hero-orbit">TRADE<br /><b>SMARTER</b></div>
+        </div>
+      </section>
+      <section class="quick-links">
+        <a href="#academy"
+          >✦ Kursus Trading <small>Dasar hingga lanjutan</small></a
+        ><a href="#market">⌁ Live Market <small>Harga instrumen</small></a
+        ><a href="#academy">▤ Materi PDF <small>Baca langsung online</small></a
+        ><a href="#feed">☷ Trading Feed <small>Analisa & diskusi</small></a
+        ><a href="#contact">◎ Komunitas <small>Terhubung bersama</small></a>
+      </section>
+      <section class="content-grid" id="market">
+        <div class="panel market-panel">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">INFORMASI PASAR</span>
+              <h2>Market Watch</h2>
+            </div>
+            <span class="status" id="marketStatus">Menghubungkan…</span>
+          </div>
+          <p class="muted tiny">
+            Harga ditampilkan dari koneksi penyedia data. Jika belum
+            dikonfigurasi, nilai akan ditandai belum tersedia.
+          </p>
+          <div class="market-list" id="marketList"></div>
+        </div>
+        <div class="panel news-panel">
+          <span class="eyebrow">BELAJAR TERARAH</span>
+          <h2>Mulai dari dasar</h2>
+          <p>
+            Pelajari market structure, candlestick, support resistance, dan risk
+            management secara bertahap.
+          </p>
+          <a class="text-link" href="#academy">Jelajahi materi →</a>
+          <div class="mini-stats">
+            <div><b>PDF</b><small>Materi online</small></div>
+            <div><b>Feed</b><small>Analisa admin</small></div>
+            <div><b>Q&A</b><small>Diskusi terbuka</small></div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="calendar">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">JADWAL EKONOMI</span>
+            <h2>Kalender Forex</h2>
+            <p class="muted">
+              Pantau rilis data ekonomi dan pengumuman yang dapat memengaruhi
+              mata uang utama.
+            </p>
+          </div>
+          <span class="pill">KALENDER EKONOMI</span>
+        </div>
+        <div class="tradingview-widget-container" style="height: 550px; width: 100%">
+          <div
+            class="tradingview-widget-container__widget"
+            style="height: calc(100% - 32px); width: 100%"
+          ></div>
+          <div class="tradingview-widget-copyright">
+            <a
+              href="https://www.tradingview.com/economic-calendar/"
+              rel="noopener nofollow"
+              target="_blank"
+              ><span class="blue-text">Kalender ekonomi</span></a
+            >
+            <span class="trademark"> oleh TradingView</span>
+          </div>
+          <script
+            type="text/javascript"
+            src="https://s3.tradingview.com/external-embedding/embed-widget-events.js"
+            async
+          >
+            {
+              "colorTheme": "dark",
+              "isTransparent": false,
+              "width": "100%",
+              "height": "520",
+              "locale": "en",
+              "importanceFilter": "-1,0,1",
+              "countryFilter": "us,eu,gb,jp,au,ca,ch,cn"
+            }
+          </script>
+        </div>
+      </section>
+      <section class="section" id="calculator">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">MANAJEMEN RISIKO</span>
+            <h2>Kalkulator Trading</h2>
+            <p class="muted">
+              Hitung ukuran lot, risiko saldo, dan target berdasarkan risk/reward.
+              Hasil diperbarui otomatis.
+            </p>
+          </div>
+          <span class="pill">FOREX POSITION SIZE</span>
+        </div>
+        <form id="tradingCalculator" class="calculator-layout" novalidate>
+          <div class="calculator-fields">
+            <label class="calculator-field">
+              Saldo akun
+              <input id="accountBalance" type="number" min="0.01" step="any" value="1000" inputmode="decimal" />
+            </label>
+            <label class="calculator-field">
+              Mata uang akun
+              <select id="accountCurrency">
+                <option value="USD">USD</option>
+                <option value="IDR">IDR</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+              </select>
+            </label>
+            <label class="calculator-field">
+              Risiko saldo (%)
+              <input id="accountRisk" type="number" min="0.01" max="100" step="any" value="1" inputmode="decimal" />
+            </label>
+            <label class="calculator-field">
+              Stop loss (pip)
+              <input id="stopLossPips" type="number" min="0.1" step="any" value="20" inputmode="decimal" />
+            </label>
+            <label class="calculator-field">
+              Nilai 1 pip per 1 lot standar
+              <input id="pipValue" type="number" min="0.01" step="any" value="10" inputmode="decimal" />
+            </label>
+            <label class="calculator-field">
+              Risk/reward (RR)
+              <input id="riskReward" type="number" min="0.1" step="any" value="2" inputmode="decimal" />
+            </label>
+            <p class="calculator-note">
+              Nilai pip harus dalam mata uang akun. Contoh $10 biasanya berlaku
+              untuk banyak pair USD-quote di akun USD; cek spesifikasi broker,
+              terutama untuk pair JPY dan cross.
+            </p>
+          </div>
+          <div class="calculator-results" aria-live="polite">
+            <div class="calculator-result">
+              <span>Batas risiko</span>
+              <strong id="riskBudget">—</strong>
+            </div>
+            <div class="calculator-result">
+              <span>Ukuran lot standar</span>
+              <strong id="positionLots">—</strong>
+            </div>
+            <div class="calculator-result">
+              <span>Risiko pada lot ini</span>
+              <strong id="actualRisk">—</strong>
+            </div>
+            <div class="calculator-result">
+              <span>Jarak take profit</span>
+              <strong id="takeProfitPips">—</strong>
+            </div>
+            <div class="calculator-result calculator-result-highlight">
+              <span>Estimasi reward</span>
+              <strong id="targetReward">—</strong>
+            </div>
+            <p class="calculator-error" id="calculatorError"></p>
+          </div>
+        </form>
+        <p class="muted tiny">
+          Lot dibulatkan ke bawah per 0,01. Kalkulator ini untuk edukasi, bukan
+          saran transaksi; spread, komisi, dan slippage belum diperhitungkan.
+        </p>
+      </section>
+      <section class="section" id="academy">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ACADEMY</span>
+            <h2>Perpustakaan Materi Trading</h2>
+            <p class="muted">
+              Materi PDF dapat dibaca langsung melalui browser.
+            </p>
+          </div>
+          <span class="pill">PDF ONLINE READER</span>
+        </div>
+        <div id="materials" class="material-grid">
+          <div class="empty">
+            Belum ada materi. Admin dapat mengunggah PDF melalui panel admin.
+          </div>
+        </div>
+      </section>
+      <section class="section" id="feed">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">KOMUNITAS TRADER</span>
+            <h2>Trading Feed</h2>
+            <p class="muted">
+              Analisa trading yang dipublikasikan admin, dengan diskusi terbuka.
+            </p>
+          </div>
+          <span class="pill">ADMIN POST · PUBLIC DISCUSSION</span>
+        </div>
+        <div id="feedList" class="feed-list">
+          <div class="empty">Memuat posting…</div>
+        </div>
+      </section>
+      <section class="contact-panel" id="contact">
+        <div>
+          <span class="eyebrow">STAY CONNECTED</span>
+          <h2>Terhubung dengan TRADER KAMPUNG</h2>
+          <p>
+            Ikuti kanal resmi untuk mendapatkan informasi dan edukasi terbaru.
+          </p>
+        </div>
+        <div class="socials" id="socialLinks"></div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#home"
+        ><span class="brand-mark">↗</span
+        ><span>TRADER KAMPUNG<small>Forex Academy</small></span></a
+      ><span>Belajar, memahami, dan berdiskusi dengan bijak.</span
+      ><span>© <span id="year"></span> TRADER KAMPUNG</span>
+    </footer>
+    <div class="modal hidden" id="adminModal">
+      <div class="modal-card">
+        <button class="modal-close" data-close="adminModal">×</button
+        ><span class="eyebrow">AREA TERBATAS</span>
+        <h2>Login Admin</h2>
+        <form id="loginForm">
+          <label
+            >Username<input
+              name="username"
+              autocomplete="username"
+              required /></label
+          ><label
+            >Password<input
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required /></label
+          ><button class="btn full">Masuk Dashboard</button>
+          <p class="form-error" id="loginError"></p>
+        </form>
+      </div>
+    </div>
+    <div class="modal hidden" id="pdfModal">
+      <div class="modal-card pdf-card">
+        <button class="modal-close" data-close="pdfModal">×</button>
+        <h2 id="pdfTitle">Materi PDF</h2>
+        <iframe id="pdfFrame" title="Pembaca PDF" src="about:blank"></iframe>
+      </div>
+    </div>
+    <div class="modal hidden" id="adminPanel">
+      <div class="modal-card admin-card">
+        <button class="modal-close" data-close="adminPanel">×</button>
+        <div class="admin-head">
+          <div>
+            <span class="eyebrow">CONTROL CENTER</span>
+            <h2>Admin Dashboard</h2>
+          </div>
+          <button class="btn ghost small" id="logoutBtn">Keluar</button>
+        </div>
+        <div class="admin-tabs">
+          <button class="active" data-tab="postTab">Posting Analisa</button
+          ><button data-tab="pdfTab">Upload PDF</button
+          ><button data-tab="socialTab">Sosial Media</button>
+        </div>
+        <div id="postTab" class="tab-content">
+          <form id="postForm" class="admin-form">
+            <label
+              >Judul analisa<input
+                name="title"
+                required
+                placeholder="Contoh: Analisa XAUUSD hari ini" /></label
+            ><label
+              >Penjelasan<textarea
+                name="body"
+                rows="3"
+                required
+                placeholder="Jelaskan area, skenario, dan risiko..."
+              ></textarea></label
+            ><label
+              >Gambar chart<input
+                name="image"
+                type="file"
+                accept="image/png,image/jpeg,image/webp" /></label
+            ><button class="btn">Publikasikan Analisa</button>
+            <p class="form-error" id="postError"></p>
+          </form>
+        </div>
+        <div id="pdfTab" class="tab-content hidden">
+          <form id="pdfForm" class="admin-form">
+            <label>Judul materi<input name="title" required /></label
+            ><label
+              >Kategori<input
+                name="category"
+                placeholder="Dasar Trading / Teknikal" /></label
+            ><label
+              >Deskripsi<textarea name="description" rows="2"></textarea></label
+            ><label
+              >Akses<select name="access">
+                <option value="public">Publik</option>
+                <option value="member">Member</option>
+                <option value="premium">Premium</option>
+              </select></label
+            ><label
+              >File PDF<input
+                name="pdf"
+                type="file"
+                accept="application/pdf"
+                required /></label
+            ><button class="btn">Upload Materi PDF</button>
+            <p class="form-error" id="pdfError"></p>
+          </form>
+        </div>
+        <div id="socialTab" class="tab-content hidden">
+          <form id="socialForm" class="admin-form">
+            <label
+              >Telegram URL<input
+                name="telegram"
+                type="url"
+                placeholder="https://t.me/..." /></label
+            ><label
+              >WhatsApp URL<input
+                name="whatsapp"
+                type="url"
+                placeholder="https://wa.me/..." /></label
+            ><label>YouTube URL<input name="youtube" type="url" /></label
+            ><label>Instagram URL<input name="instagram" type="url" /></label
+            ><label>Facebook URL<input name="facebook" type="url" /></label
+            ><label>X URL<input name="x" type="url" /></label
+            ><button class="btn">Simpan Link</button>
+            <p class="form-error" id="socialError"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>
