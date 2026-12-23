@@ -639,13 +639,13 @@ async function loadSocial() {
   };
 
   const icons = {
-    telegram: '➤',
-    whatsapp: '◉',
-    youtube: '▶',
-    instagram: '◎',
-    facebook: 'f',
-    x: '𝕏'
-  };
+  telegram: '<i class="bi bi-telegram"></i>',
+  whatsapp: '<i class="bi bi-whatsapp"></i>',
+  youtube: '<i class="bi bi-youtube"></i>',
+  instagram: '<i class="bi bi-instagram"></i>',
+  facebook: '<i class="bi bi-facebook"></i>',
+  x: '<i class="bi bi-twitter-x"></i>'
+};
 
   let settings = {};
 
