@@ -760,7 +760,7 @@ var BROKERS = [
     code: 'XM',
     name: 'XM Global',
     reg: 'Regulasi Global',
-    desc: 'Pilihan akun micro dan materi edukasi untuk pemula.',
+    desc: 'Pilihan akun micro dan edukasi trading untuk pemula.',
     spread: 'Mulai 0.6 pip',
     officialUrl: 'https://www.xm.com/'
   },
@@ -808,5 +808,13 @@ function renderBrokers() {
   container.innerHTML = html;
 }
 
-renderBrokers();
-
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    renderBrokers();
+  } catch (e) {
+    var el = document.getElementById('broker-list');
+    if (el) {
+      el.innerHTML = '<div class="empty">Gagal memuat daftar broker.</div>';
+    }
+  }
+});
