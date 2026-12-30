@@ -772,6 +772,14 @@ var BROKERS = [
     spread: 'Mulai 0.0 pip',
     officialUrl: 'https://www.icmarkets.com/'
   }
+    {
+    code: 'HFM',
+    name: 'HFM',
+    reg: 'Regulasi Global',
+    desc: 'Pilihan tipe akun fleksibel untuk trading forex, emas, dan indeks.',
+    spread: 'Mulai 0.0 pip',
+    officialUrl: 'https://www.hfm.com/'
+}
 ];
 
 function isSafeHttpsUrl(url) {
