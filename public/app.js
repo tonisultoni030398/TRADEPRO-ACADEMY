@@ -746,3 +746,67 @@ async function initializeApp() {
 }
 
 initializeApp();
+
+var BROKERS = [
+  {
+    code: 'EX',
+    name: 'Exness',
+    reg: 'Regulasi Global',
+    desc: 'Eksekusi cepat untuk akun standar maupun raw spread.',
+    spread: 'Mulai 0.0 pip',
+    officialUrl: 'https://www.exness.com/'
+  },
+  {
+    code: 'XM',
+    name: 'XM Global',
+    reg: 'Regulasi Global',
+    desc: 'Pilihan akun micro dan materi edukasi untuk pemula.',
+    spread: 'Mulai 0.6 pip',
+    officialUrl: 'https://www.xm.com/'
+  },
+  {
+    code: 'IC',
+    name: 'IC Markets',
+    reg: 'Regulasi Global',
+    desc: 'Likuiditas dalam dan spread kompetitif untuk pair utama.',
+    spread: 'Mulai 0.0 pip',
+    officialUrl: 'https://www.icmarkets.com/'
+  }
+];
+
+function isSafeHttpsUrl(url) {
+  return typeof url === 'string' && url.indexOf('https://') === 0;
+}
+
+function renderBrokers() {
+  var container = document.getElementById('broker-list');
+  if (!container) return;
+
+  var html = '';
+  for (var i = 0; i < BROKERS.length; i++) {
+    var b = BROKERS[i];
+    if (!isSafeHttpsUrl(b.officialUrl)) continue;
+
+    html += '<article class="broker-card">' +
+      '<div class="broker-head">' +
+        '<div class="broker-head-left">' +
+          '<div class="broker-logo">' + b.code + '</div>' +
+          '<div>' +
+            '<h3>' + b.name + '</h3>' +
+            '<small class="muted tiny">' + b.reg + '</small>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p>' + b.desc + '</p>' +
+      '<div class="broker-specs">' +
+        '<span class="broker-tag">Spread: ' + b.spread + '</span>' +
+      '</div>' +
+      '<a class="btn small" href="' + b.officialUrl + '" target="_blank" rel="noopener noreferrer">Kunjungi Situs Resmi</a>' +
+    '</article>';
+  }
+
+  container.innerHTML = html;
+}
+
+renderBrokers();
+
