@@ -771,7 +771,7 @@ var BROKERS = [
     desc: 'Likuiditas dalam dan spread kompetitif untuk pair utama.',
     spread: 'Mulai 0.0 pip',
     officialUrl: 'https://www.icmarkets.com/'
-  }
+  },
     {
     code: 'HFM',
     name: 'HFM',
