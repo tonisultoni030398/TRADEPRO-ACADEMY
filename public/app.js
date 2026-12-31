@@ -754,7 +754,7 @@ var BROKERS = [
     reg: 'Regulasi Global',
     desc: 'Eksekusi cepat untuk akun standar maupun raw spread.',
     spread: 'Mulai 0.0 pip',
-    officialUrl: 'https://www.exness.com/'
+    officialUrl: 'https://one.toexness.com/a/0qf74s1qsr'
   },
   {
     code: 'XM',
@@ -778,7 +778,7 @@ var BROKERS = [
     reg: 'Regulasi Global',
     desc: 'Pilihan tipe akun fleksibel untuk trading forex, emas, dan indeks.',
     spread: 'Mulai 0.0 pip',
-    officialUrl: 'https://www.hfm.com/'
+    officialUrl: 'https://www.hfmtrade-ind.com/int/?refid=348320&acid=n1d359x9sv'
 }
 ];
 
